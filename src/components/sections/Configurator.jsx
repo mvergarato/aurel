@@ -11,7 +11,6 @@ import cocinaExample from '../../assets/cocina-premium6.jpg';
 // FORMAT PRICE (EU manual)
 // ===================
 const formatPrice = (value) => {
-  // Convertimos a string con separador de miles para cualquier número mayor que 999
   const stringValue = value.toString();
   return stringValue.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €';
 };
@@ -133,7 +132,7 @@ const StepSection = ({ step, title, currentStep, setCurrentStep, selectedOption,
 // PREVIEW
 // ===================
 const KitchenPreview = () => (
-  <div className="relative min-h-[520px] rounded-3xl overflow-hidden bg-gray-200">
+  <div className="relative min-h-[320px] sm:min-h-[400px] md:min-h-[520px] rounded-3xl overflow-hidden bg-gray-200">
     <motion.div
       initial={{ opacity: 0, scale: 1.02 }}
       animate={{ opacity: 1, scale: 1 }}
@@ -169,9 +168,9 @@ export default function Configurator() {
   };
 
   return (
-    <section id="configurator" className="py-32 bg-[#F4F4F4]">
-      <div className="container mx-auto px-6 flex flex-col lg:flex-row gap-16">
-        <div className="w-full lg:w-1/2 sticky top-32">
+    <section id="configurator" className="py-20 sm:py-28 lg:py-32 bg-[#F4F4F4]">
+      <div className="container mx-auto px-6 sm:px-8 flex flex-col lg:flex-row gap-12 lg:gap-16">
+        <div className="w-full lg:w-1/2 lg:sticky lg:top-32 mb-8 lg:mb-0">
           <FadeIn direction="right">
             <KitchenPreview />
           </FadeIn>
@@ -180,11 +179,11 @@ export default function Configurator() {
         <div className="w-full lg:w-1/2">
           <FadeIn>
             <h3 className="text-3xl font-bold mb-2">Configura tu Cocina</h3>
-            <p className="text-gray-500 mb-10">Selecciona materiales, colores e iluminación.</p>
+            <p className="text-gray-500 mb-8 sm:mb-10">Selecciona materiales, colores e iluminación.</p>
 
             <div className="border-t border-gray-300">
               <StepSection step={1} title="Frentes" {...{ currentStep, setCurrentStep }} selectedOption={front} completedSteps={completedSteps}>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-2 gap-4">
                   {FRONTS.map(f => (
                     <OptionCard key={f.id} {...f} isSelected={front.id === f.id} onClick={() => handleSelect(setFront, f, 1)} />
                   ))}
@@ -192,7 +191,7 @@ export default function Configurator() {
               </StepSection>
 
               <StepSection step={2} title="Encimera" {...{ currentStep, setCurrentStep }} selectedOption={countertop} completedSteps={completedSteps}>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-2 gap-4">
                   {COUNTERTOPS.map(c => (
                     <OptionCard key={c.id} {...c} isSelected={countertop.id === c.id} onClick={() => handleSelect(setCountertop, c, 2)} />
                   ))}
@@ -200,7 +199,7 @@ export default function Configurator() {
               </StepSection>
 
               <StepSection step={3} title="Color" {...{ currentStep, setCurrentStep }} selectedOption={color} completedSteps={completedSteps}>
-                <div className="grid grid-cols-3 gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-4">
                   {COLORS.map(c => (
                     <OptionCard key={c.id} {...c} isSelected={color.id === c.id} onClick={() => handleSelect(setColor, c, 3)} />
                   ))}
@@ -208,7 +207,7 @@ export default function Configurator() {
               </StepSection>
 
               <StepSection step={4} title="Iluminación" {...{ currentStep, setCurrentStep }} selectedOption={lighting} completedSteps={completedSteps}>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-2 gap-4">
                   {LIGHTING.map(l => (
                     <OptionCard key={l.id} {...l} isSelected={lighting.id === l.id} onClick={() => handleSelect(setLighting, l, 4)} />
                   ))}

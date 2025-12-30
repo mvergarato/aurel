@@ -80,14 +80,14 @@ const Specs = () => {
   const isAnyOpen = Boolean(openSection);
 
   return (
-    <section id="specs" className="py-36 bg-[#F4F4F4]">
-      <div className="container mx-auto px-6 flex flex-col md:flex-row-reverse gap-20 items-start">
+    <section id="specs" className="py-24 md:py-36 bg-[#F4F4F4]">
+      <div className="container mx-auto px-6 sm:px-8 md:px-6 flex flex-col md:flex-row-reverse gap-12 md:gap-20 items-start">
 
         {/* IMAGEN / LOGO */}
-        <div className="w-full md:w-1/2 sticky top-28">
+        <div className="w-full md:w-1/2 md:sticky md:top-28 mb-8 md:mb-0">
           <FadeIn direction="right">
             <motion.div
-              className="relative rounded-[2.5rem] overflow-hidden shadow-2xl group bg-[#ECECEC] h-[500px] flex items-center justify-center"
+              className="relative rounded-[2rem] md:rounded-[2.5rem] overflow-hidden shadow-2xl group bg-[#ECECEC] h-[350px] sm:h-[400px] md:h-[500px] flex items-center justify-center"
               whileHover={{ scale: 1.035 }}
               transition={{ duration: 0.7, ease: 'easeOut' }}
             >
@@ -104,12 +104,12 @@ const Specs = () => {
                     exit="exit"
                     transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
                     style={{ y }}
-                    className="absolute inset-0 w-full h-full object-cover rounded-[2.5rem]"
+                    className="absolute inset-0 w-full h-full object-cover rounded-[2rem] md:rounded-[2.5rem]"
                   />
                 )}
               </AnimatePresence>
 
-              {/* LOGO AUREL (estado idle) */}
+              {/* LOGO */}
               <AnimatePresence>
                 {!isAnyOpen && (
                   <motion.div
@@ -117,9 +117,9 @@ const Specs = () => {
                     animate={{ opacity: 1, scale: 1, letterSpacing: '0.6em' }}
                     exit={{ opacity: 0, scale: 0.96, letterSpacing: '0.4em' }}
                     transition={{ duration: 1, ease: 'easeOut' }}
-                    className="relative z-10"
+                    className="relative z-10 text-center"
                   >
-                    <span className="text-6xl md:text-7xl lg:text-8xl font-serif font-extrabold uppercase text-[#111314]">
+                    <span className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-serif font-extrabold uppercase text-[#111314]">
                       AUREL
                     </span>
                   </motion.div>
@@ -128,7 +128,7 @@ const Specs = () => {
 
               {/* Overlays */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-black/5 to-transparent pointer-events-none" />
-              <div className="absolute inset-0 border border-white/20 pointer-events-none rounded-[2.5rem]" />
+              <div className="absolute inset-0 border border-white/20 pointer-events-none rounded-[2rem] md:rounded-[2.5rem]" />
             </motion.div>
           </FadeIn>
         </div>
@@ -136,8 +136,8 @@ const Specs = () => {
         {/* TEXTO */}
         <div className="w-full md:w-1/2">
           <FadeIn>
-            <h3 className="text-4xl font-bold mb-3">Especificaciones</h3>
-            <p className="text-gray-500 mb-12 text-lg">Detalles técnicos y acabados premium.</p>
+            <h3 className="text-3xl sm:text-4xl font-bold mb-3">Especificaciones</h3>
+            <p className="text-gray-500 mb-8 md:mb-12 text-base sm:text-lg">Detalles técnicos y acabados premium.</p>
 
             <div className="border-t border-gray-300">
               {specsData.map(section => {
@@ -146,9 +146,9 @@ const Specs = () => {
                   <div key={section.id} className="border-b border-gray-300">
                     <button
                       onClick={() => setOpenSection(isOpen ? null : section.id)}
-                      className="w-full py-7 flex justify-between items-center group"
+                      className="w-full py-5 sm:py-7 flex justify-between items-center group"
                     >
-                      <span className={`text-xl font-medium transition-colors ${isOpen ? 'text-[#B5945C]' : 'text-[#111314] group-hover:text-[#B5945C]'}`}>
+                      <span className={`text-lg sm:text-xl font-medium transition-colors ${isOpen ? 'text-[#B5945C]' : 'text-[#111314] group-hover:text-[#B5945C]'}`}>
                         {section.label}
                       </span>
                       <span className={`transition-transform duration-300 ${isOpen ? 'rotate-45 text-[#B5945C]' : 'group-hover:text-[#B5945C]'}`}>
@@ -163,7 +163,7 @@ const Specs = () => {
                           animate={{ height: 'auto', opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
                           transition={{ duration: 0.5, ease: 'easeInOut' }}
-                          className="overflow-hidden mb-8"
+                          className="overflow-hidden mb-6 sm:mb-8"
                         >
                           <div className="pl-5 border-l-2 border-[#B5945C]/40">
                             {section.content}
@@ -176,9 +176,9 @@ const Specs = () => {
               })}
             </div>
 
-            <div className="mt-14 flex gap-4">
-              <Button variant="primary">Descargar Catálogo</Button>
-              <Button variant="ghost">Ver planos <ArrowRight className="w-4 h-4 ml-2" /></Button>
+            <div className="mt-10 sm:mt-14 flex flex-col sm:flex-row gap-4">
+              <Button variant="primary" className="w-full sm:w-auto">Descargar Catálogo</Button>
+              <Button variant="ghost" className="w-full sm:w-auto">Ver planos <ArrowRight className="w-4 h-4 ml-2" /></Button>
             </div>
           </FadeIn>
         </div>
