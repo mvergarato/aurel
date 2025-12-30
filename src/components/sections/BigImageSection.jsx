@@ -41,7 +41,7 @@ const BigImageSection = () => {
           <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
           <div className="absolute bottom-8 left-8">
             <p className="text-white text-sm font-light tracking-widest uppercase">
-              Cocina Arquitectónica
+              Cocina Exterior
             </p>
           </div>
         </div>

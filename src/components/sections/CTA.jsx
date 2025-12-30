@@ -1,26 +1,39 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useViewportScroll, useTransform } from 'framer-motion';
 import Button from '../ui/Button';
 
 const CTA = () => {
-  // Variants para animación
+  const { scrollY } = useViewportScroll();
+
+  // Parallax vertical sutil al hacer scroll
+  const y = useTransform(scrollY, [0, 300], [0, 20]);
+  const opacity = useTransform(scrollY, [0, 300], [1, 0.9]);
+  const scale = useTransform(scrollY, [0, 300], [1, 1.02]);
+
+  // Variants para animación de entrada secuencial
   const containerVariants = {
     hidden: {},
     visible: {
       transition: {
-        staggerChildren: 0.2,
+        staggerChildren: 0.25,
       },
     },
   };
 
   const itemVariants = {
     hidden: { opacity: 0, y: 40 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: 'easeOut' } },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.25, 0.1, 0.25, 1] } },
   };
 
   return (
-    <section className="py-32 bg-white text-center">
-      <div className="container mx-auto px-6 max-w-3xl">
+    <section className="py-32 bg-white text-center relative overflow-hidden">
+      {/* Fondo sutil parallax premium */}
+      <motion.div
+        style={{ y, opacity, scale }}
+        className="absolute inset-0 bg-gradient-to-t from-white/95 to-white pointer-events-none"
+      />
+
+      <div className="container mx-auto px-6 max-w-3xl relative z-10">
         <motion.div
           initial="hidden"
           whileInView="visible"

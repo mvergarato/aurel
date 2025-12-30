@@ -1,16 +1,28 @@
 import React, { useState } from 'react';
-import { motion, useViewportScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { Plus, ArrowRight } from 'lucide-react';
 import Button from '../ui/Button';
 import FadeIn from '../ui/FadeIn';
-import heroImage2 from '../../assets/cocina-premium2.jpg';
+
+// IMÁGENES
+import imgMaterials from '../../assets/materiales-acabados.jpg';
+import imgLighting from '../../assets/iluminacion-extras.jpg';
+import imgDimensions from '../../assets/dimensiones-ergonomia.jpg';
+import imgWarranty from '../../assets/garantia-certificaciones.jpg';
 
 const Specs = () => {
   const [openSection, setOpenSection] = useState('materials');
-  const { scrollY } = useViewportScroll();
 
-  // Parallax vertical: mueve la imagen ligeramente al hacer scroll
+  // Scroll parallax suave
+  const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 500], [0, 20]);
+
+  const sectionImages = {
+    materials: imgMaterials,
+    lighting: imgLighting,
+    dimensions: imgDimensions,
+    warranty: imgWarranty
+  };
 
   const specsData = [
     {
@@ -18,18 +30,9 @@ const Specs = () => {
       label: 'Materiales & Acabados',
       content: (
         <ul className="space-y-3 text-sm">
-          <li className="flex justify-between">
-            <span className="text-gray-500">Frentes</span>
-            <span className="text-[#111314]">Nogal, Laca Mate o Vidrio Satinado</span>
-          </li>
-          <li className="flex justify-between">
-            <span className="text-gray-500">Encimeras</span>
-            <span className="text-[#111314]">Cuarzo, Mármol Carrara o Granito Negro</span>
-          </li>
-          <li className="flex justify-between">
-            <span className="text-gray-500">Colores</span>
-            <span className="text-[#111314]">Blanco, Gris Perla, Arena Beige</span>
-          </li>
+          <li className="flex justify-between"><span className="text-gray-500">Frentes</span><span>Nogal, Laca Mate o Vidrio Satinado</span></li>
+          <li className="flex justify-between"><span className="text-gray-500">Encimeras</span><span>Cuarzo, Mármol Carrara o Granito Negro</span></li>
+          <li className="flex justify-between"><span className="text-gray-500">Colores</span><span>Blanco, Gris Perla, Arena Beige</span></li>
         </ul>
       )
     },
@@ -38,14 +41,8 @@ const Specs = () => {
       label: 'Iluminación & Extras',
       content: (
         <ul className="space-y-3 text-sm">
-          <li className="flex justify-between">
-            <span className="text-gray-500">Iluminación</span>
-            <span className="text-[#111314]">LED Integrado o Sin Iluminación</span>
-          </li>
-          <li className="flex justify-between">
-            <span className="text-gray-500">Extras</span>
-            <span className="text-[#111314]">Sistemas de almacenamiento oculto, paneles decorativos</span>
-          </li>
+          <li className="flex justify-between"><span className="text-gray-500">Iluminación</span><span>LED Integrado o Sin Iluminación</span></li>
+          <li className="flex justify-between"><span className="text-gray-500">Extras</span><span>Sistemas de almacenamiento oculto</span></li>
         </ul>
       )
     },
@@ -54,18 +51,9 @@ const Specs = () => {
       label: 'Dimensiones & Ergonomía',
       content: (
         <ul className="space-y-3 text-sm">
-          <li className="flex justify-between">
-            <span className="text-gray-500">Altura estándar</span>
-            <span className="text-[#111314]">90 cm base / 100 cm encimera</span>
-          </li>
-          <li className="flex justify-between">
-            <span className="text-gray-500">Profundidad</span>
-            <span className="text-[#111314]">60 cm</span>
-          </li>
-          <li className="flex justify-between">
-            <span className="text-gray-500">Modular</span>
-            <span className="text-[#111314]">Sí, combinable por módulos</span>
-          </li>
+          <li className="flex justify-between"><span className="text-gray-500">Altura</span><span>90 cm base / 100 cm encimera</span></li>
+          <li className="flex justify-between"><span className="text-gray-500">Profundidad</span><span>60 cm</span></li>
+          <li className="flex justify-between"><span className="text-gray-500">Modular</span><span>Sí</span></li>
         </ul>
       )
     },
@@ -74,86 +62,123 @@ const Specs = () => {
       label: 'Garantía & Certificaciones',
       content: (
         <ul className="space-y-3 text-sm">
-          <li className="flex justify-between">
-            <span className="text-gray-500">Frentes & Encimeras</span>
-            <span className="text-[#111314]">5 años</span>
-          </li>
-          <li className="flex justify-between">
-            <span className="text-gray-500">Estructura & Mecanismos</span>
-            <span className="text-[#111314]">10 años</span>
-          </li>
-          <li className="flex justify-between">
-            <span className="text-gray-500">Certificaciones</span>
-            <span className="text-[#111314]">ISO 9001 / CE / GREENGUARD</span>
-          </li>
+          <li className="flex justify-between"><span className="text-gray-500">Frentes</span><span>5 años</span></li>
+          <li className="flex justify-between"><span className="text-gray-500">Estructura</span><span>10 años</span></li>
+          <li className="flex justify-between"><span className="text-gray-500">Certificaciones</span><span>ISO / CE</span></li>
         </ul>
       )
     }
   ];
 
-  return (
-    <section id="specs" className="py-32 bg-[#F4F4F4]">
-      <div className="container mx-auto px-6 flex flex-col md:flex-row-reverse gap-16 items-start">
+  // Variants imagen (crossfade)
+  const imageVariants = {
+    initial: { opacity: 0, scale: 1.04, filter: 'blur(6px)' },
+    animate: { opacity: 1, scale: 1, filter: 'blur(0px)' },
+    exit: { opacity: 0, scale: 1.02, filter: 'blur(6px)' }
+  };
 
-        {/* Right: Imagen con animación y filtros tipo premium */}
-        <div className="w-full md:w-1/2 sticky top-32">
+  const isAnyOpen = Boolean(openSection);
+
+  return (
+    <section id="specs" className="py-36 bg-[#F4F4F4]">
+      <div className="container mx-auto px-6 flex flex-col md:flex-row-reverse gap-20 items-start">
+
+        {/* IMAGEN / LOGO */}
+        <div className="w-full md:w-1/2 sticky top-28">
           <FadeIn direction="right">
             <motion.div
-              className="relative rounded-3xl overflow-hidden shadow-2xl group"
-              style={{ y }}
+              className="relative rounded-[2.5rem] overflow-hidden shadow-2xl group bg-[#ECECEC] h-[500px] flex items-center justify-center"
+              whileHover={{ scale: 1.035 }}
+              transition={{ duration: 0.7, ease: 'easeOut' }}
             >
-              <div className="w-full h-[400px] rounded-3xl overflow-hidden">
-                <img
-                  src={heroImage2}
-                  alt="Cocina premium"
-                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 filter brightness-70 contrast-95 saturate-75"
-                />
-                {/* Overlay degradado izquierdo */}
-                <div className="absolute inset-0 left-0 w-1/2 bg-gradient-to-r from-white/25 via-transparent to-transparent pointer-events-none rounded-3xl" />
-                {/* Bordes sutiles */}
-                <div className="absolute inset-0 border border-white/10 pointer-events-none rounded-3xl" />
-              </div>
+              {/* IMÁGENES */}
+              <AnimatePresence>
+                {isAnyOpen && (
+                  <motion.img
+                    key={openSection}
+                    src={sectionImages[openSection]}
+                    alt={openSection}
+                    variants={imageVariants}
+                    initial="initial"
+                    animate="animate"
+                    exit="exit"
+                    transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
+                    style={{ y }}
+                    className="absolute inset-0 w-full h-full object-cover rounded-[2.5rem]"
+                  />
+                )}
+              </AnimatePresence>
+
+              {/* LOGO AUREL (estado idle) */}
+              <AnimatePresence>
+                {!isAnyOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.9, letterSpacing: '0.4em' }}
+                    animate={{ opacity: 1, scale: 1, letterSpacing: '0.6em' }}
+                    exit={{ opacity: 0, scale: 0.96, letterSpacing: '0.4em' }}
+                    transition={{ duration: 1, ease: 'easeOut' }}
+                    className="relative z-10"
+                  >
+                    <span className="text-6xl md:text-7xl lg:text-8xl font-serif font-extrabold uppercase text-[#111314]">
+                      AUREL
+                    </span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              {/* Overlays */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-black/5 to-transparent pointer-events-none" />
+              <div className="absolute inset-0 border border-white/20 pointer-events-none rounded-[2.5rem]" />
             </motion.div>
           </FadeIn>
         </div>
 
-        {/* Left: Accordion Specs */}
+        {/* TEXTO */}
         <div className="w-full md:w-1/2">
           <FadeIn>
-            <h3 className="text-3xl font-bold text-[#111314] mb-2">Especificaciones</h3>
-            <p className="text-gray-500 mb-10 font-light">Detalles técnicos y acabados de tu cocina premium.</p>
+            <h3 className="text-4xl font-bold mb-3">Especificaciones</h3>
+            <p className="text-gray-500 mb-12 text-lg">Detalles técnicos y acabados premium.</p>
 
-            <div className="border-t border-gray-300 rounded-xl overflow-hidden">
-              {specsData.map((section) => (
-                <div key={section.id} className="border-b border-gray-300">
-                  <button
-                    onClick={() => setOpenSection(openSection === section.id ? null : section.id)}
-                    className="w-full py-6 flex justify-between items-center text-left group hover:text-[#B5945C] transition-colors"
-                  >
-                    <span className="text-lg font-medium text-[#111314] group-hover:text-[#B5945C]">{section.label}</span>
-                    <span className={`text-[#111314] group-hover:text-[#B5945C] transition-transform duration-300 ${openSection === section.id ? 'rotate-45' : ''}`}>
-                      <Plus className="w-5 h-5" />
-                    </span>
-                  </button>
+            <div className="border-t border-gray-300">
+              {specsData.map(section => {
+                const isOpen = openSection === section.id;
+                return (
+                  <div key={section.id} className="border-b border-gray-300">
+                    <button
+                      onClick={() => setOpenSection(isOpen ? null : section.id)}
+                      className="w-full py-7 flex justify-between items-center group"
+                    >
+                      <span className={`text-xl font-medium transition-colors ${isOpen ? 'text-[#B5945C]' : 'text-[#111314] group-hover:text-[#B5945C]'}`}>
+                        {section.label}
+                      </span>
+                      <span className={`transition-transform duration-300 ${isOpen ? 'rotate-45 text-[#B5945C]' : 'group-hover:text-[#B5945C]'}`}>
+                        <Plus className="w-5 h-5" />
+                      </span>
+                    </button>
 
-                  <div
-                    className={`overflow-hidden transition-all duration-500 ease-in-out ${openSection === section.id ? 'max-h-96 opacity-100 mb-6' : 'max-h-0 opacity-0'}`}
-                  >
-                    <div className="pt-2 pb-2 pl-2 border-l-2 border-[#B5945C]/20 ml-1">
-                      {section.content}
-                    </div>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.5, ease: 'easeInOut' }}
+                          className="overflow-hidden mb-8"
+                        >
+                          <div className="pl-5 border-l-2 border-[#B5945C]/40">
+                            {section.content}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
-            <div className="mt-12 flex flex-col sm:flex-row gap-4">
-              <Button variant="primary" className="group">
-                Descargar Catálogo
-              </Button>
-              <Button variant="ghost" className="group justify-start sm:justify-center">
-                Ver planos <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Button>
+            <div className="mt-14 flex gap-4">
+              <Button variant="primary">Descargar Catálogo</Button>
+              <Button variant="ghost">Ver planos <ArrowRight className="w-4 h-4 ml-2" /></Button>
             </div>
           </FadeIn>
         </div>

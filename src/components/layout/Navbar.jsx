@@ -12,12 +12,22 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Links con id de sección
   const navLinks = [
-    { name: 'Inicio', href: '#overview' },
-    { name: 'Diseño', href: '#craft' },
-    { name: 'Especificaciones', href: '#specs' },
-    { name: 'Configurador', href: '#configurator' },
+    { name: 'Inicio', id: 'overview' },
+    { name: 'Diseño', id: 'craft' },
+    { name: 'Especificaciones', id: 'specs' },
+    { name: 'Configurador', id: 'configurator' },
   ];
+
+  // Scroll suave a sección
+  const handleScrollTo = (id) => {
+    const section = document.getElementById(id);
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth' });
+    }
+    setMobileMenuOpen(false); // Cierra el menú móvil
+  };
 
   return (
     <nav
@@ -28,7 +38,7 @@ const Navbar = () => {
       }`}
     >
       <div className="container mx-auto px-6 flex justify-between items-center">
-        {/* Logo como texto premium */}
+        {/* Logo */}
         <a href="#" className="relative z-50 group">
           <span className="text-3xl md:text-4xl font-serif font-extrabold tracking-widest uppercase text-[#111314]">
             AUREL
@@ -38,13 +48,13 @@ const Navbar = () => {
         {/* Desktop Menu */}
         <div className="hidden md:flex items-center space-x-12">
           {navLinks.map((link) => (
-            <a
+            <button
               key={link.name}
-              href={link.href}
+              onClick={() => handleScrollTo(link.id)}
               className="text-sm font-medium text-[#111314] hover:text-[#B5945C] transition-colors"
             >
               {link.name}
-            </a>
+            </button>
           ))}
           <Button variant="primary" className="py-2 px-6">
             Contacto
@@ -70,14 +80,13 @@ const Navbar = () => {
           }`}
         >
           {navLinks.map((link) => (
-            <a
+            <button
               key={link.name}
-              href={link.href}
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={() => handleScrollTo(link.id)}
               className="text-2xl font-light text-[#111314] hover:text-[#B5945C] transition-colors"
             >
               {link.name}
-            </a>
+            </button>
           ))}
           <Button variant="primary" className="mt-4">
             Solicitar Demo
